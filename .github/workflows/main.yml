@@ -1,0 +1,21 @@
+name: Use GitHub Secret
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  show-secret:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Use Secret
+        run: |
+          echo "Secret is stored successfully!"
+          echo "Secret length is: ${#MY_SECRET}"
+        env:
+          MY_SECRET: ${{ secrets.MY_SECRET }}
